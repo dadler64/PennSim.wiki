@@ -100,52 +100,61 @@ The following table summarizes how memory space is mapped in the machine:
 ## Devices
 A number of devices are available to the simulator. The simulator uses memory-mapped device architecture, so accessing a device is just like accessing any other memory location. Following is a table that summarizes the device locations:
 
-Address	Device Register	Usage
-xFE00	KBSR	Keyboard Status Register: when KBSR[15] is 1, the keyboard has received a new character.
-xFE02	KBDR	Keyboard Data Register: when a new character is available, KBSR[7:0] contains the ASCII value of the typed character.
-xFE04	DSR	Display Status Register: when DSR[15] is 1, the display is ready to receive a new character to display.
-xFE06	DDR	Display Data Register: when the display is ready, the display will print the ASCII character contained in DDR[7:0].
-xFE08	TMR	Timer Register: TMR[15] is 1 if the timer has gone off, and 0 otherwise.
-xFE0A	TMI	Timer Interval Register: the number of milliseconds between timer ticks. Setting this to 0 disables the timer, and setting it to 1 sets the timer to generate "ticks" from "." (period) characters read from the current Text I/O Device (either user input or a file)
-xFE12	MPR	Memory Protection Register: see Registers above.
-xFFFE	MCR	Machine Control Register: see Registers above.
-In addition to these devices, the video output is also memory-mapped from address location xC000 to xFDFF. The video display is 128 by 124 pixels (15,872 pixels total) and the coordinate system starts from (0,0) at the top left corner of the display. |
+| Address | Device Register | Usage |
+|---------|-----------------|-------|
+| xFE00   | KBSR            | Keyboard Status Register: when KBSR[15] is 1, the keyboard has received a new character. |
+| xFE02   | KBDR            | Keyboard Data Register: when a new character is available, KBSR[7:0] contains the ASCII value of the typed character. |
+| xFE04   | DSR             | Display Status Register: when DSR[15] is 1, the display is ready to receive a new character to display. |
+| xFE06	  | DDR	          | Display Data Register: when the display is ready, the display will print the ASCII character contained in DDR[7:0]. |
+| xFE08	  | TMR	          | Timer Register: TMR[15] is 1 if the timer has gone off, and 0 otherwise. |
+| xFE0A	  | TMI	          | Timer Interval Register: the number of milliseconds between timer ticks. Setting this to 0 disables the timer, and setting it to 1 sets the timer to generate "ticks" from "." (period) characters read from the current Text I/O Device (either user input or a file) |
+| xFE12	  | MPR	          | Memory Protection Register: see Registers above. |
+| xFFFE	  | MCR	          | Machine Control Register: see Registers above. |
+
+In addition to these devices, the **video output** is also memory-mapped from address location xC000 to xFDFF. The video display is 128 by 124 pixels (15,872 pixels total) and the coordinate system starts from (0,0) at the top left corner of the display. |
 
 Since each row is 128 pixels long, in order to find the location exactly one row below a given location, at x0080 to it. For example, if you are outputting to pixel (3, 10), whose memory location is xC18A, then one row immediately below it would be xC20A (=xC18A + x0080).
 
 As a general rule, this is the formula to find the memory location associated with a given (row, col):
 
-addr = xC000 + row*x0080 + col
+**addr = xC000 + row*x0080 + col**
 
 Each video output memory location represents one pixel, which means that the value it contains must be formatted as a pixel would be (i.e. RGB format):
 
-[15]	[14:10]	[9:5]	[4:0]
-0	RED	GREEN	BLUE
+| [15] | [14:10] | [9:5] | [4:0] |
+|------|---------|-------|-------|
+| 0    | RED     | GREEN | BLUE  |
+
 A value like x7FFF (or xFFFF would work - bit 15 is actually ignored) in location xC000 would output a white dot at (0,0). Here are a few common colors:
 
-Pixel Code	Color
-x7FFF	White
-x0000	Black
-x7C00	Red
-x03E0	Green
-x001F	Blue
-x3466	Puce
-Control Commands
+| Pixel Code | Color |
+|------------|-------|
+| x7FFF      | White |
+| x0000	     | Black |
+| x7C00	     | Red   |
+| x03E0	     | Green |
+| x001F	     | Blue  |
+| x3466	     | Puce  |
+
+## Control Commands
 Below are all the commands that are available on the Command Line.
 
-h[elp] usage: h[elp] [command]
+#### help
+`h[elp] usage: h[elp] [command]`
 
 Prints a list of all available commands and their syntaxes. Specifying a command will give you a brief description of the command.
 
 Example: help list will display help using the list command.
 
-as - usage: as [-warn] <filename>
+#### as
+`as - usage: as [-warn] <filename>`
 
 Assembles showing errors and (optionally) warnings, and leaves a .obj file in the same directory.
 
 Example: as -warn breakout.asm
 
-b[reak] - usage: b[reak] [ set | clear ] [ mem_addr | label ]
+#### break
+`b[reak] - usage: b[reak] [ set | clear ] [ mem_addr | label ]`
 
 Sets or clears break point at specified memory address or label.
 
@@ -153,11 +162,13 @@ Example: break set x3000 will set a break point at memory location x3000.
 
 Example: break clear LABEL will clear a previously set breakpoint at the location pointed to by LABEL.
 
-c[ontinue] - usage: c[ontinue]
+#### continue
+`c[ontinue] - usage: c[ontinue]`
 
 Continues running instructions until next breakpoint is hit.
 
-check - usage: check [ count | cumulative | reset | PC | reg | PSR | MPR | mem_addr | label | N | Z | P ] [ value | label ]
+#### check
+`check - usage: check [ count | cumulative | reset | PC | reg | PSR | MPR | mem_addr | label | N | Z | P ] [ value | label ]`
 
 Verifies that a particular value resides in a register or in a memory location, or that a condition code is set. check count prints the number of checks that passed and failed since the last invocation of check reset.
 
@@ -171,11 +182,13 @@ check LABEL x4000 checks if the value stored in memory at the location pointed t
 
 check x4000 LABEL checks if the value stored in memory at x4000 is equal to the location pointed to by LABEL (probably not very useful). To find out where a label points, use list instead.
 
-clear - usage: clear
+#### clear
+`clear - usage: clear`
 
 Clears the commandline output window. Only available in GUI mode.
 
-d[ump] - usage: d[ump] [-check | -coe | -readmemh] from_mem_addr to_mem_addr dumpfile
+#### dump
+`d[ump] - usage: d[ump] [-check | -coe | -readmemh] from_mem_addr to_mem_addr dumpfile`
 
 Dumps a range of memory values (range endpoints can be expressed in hex or decimal) to dumpfile as raw values (1 per line). The memory values themselves are in hex. Various flags modify the dumped output format:
 
@@ -189,13 +202,15 @@ Example: dump -check x100 x150 addresses.txt
 
 Example: dump -coe 20 42 memory.coe
 
-input - usage: input <filename>
+#### input
+`input - usage: input <filename>`
 
 Specifies a file to read the input from instead of keyboard device (simulator must be restarted to restore normal keyboard input).
 
 Example: input keystrokes.txt
 
-l[ist] - usage: l[ist] [ addr1 | label1 [addr2 | label2] ]
+#### list
+`l[ist] - usage: l[ist] [ addr1 | label1 [addr2 | label2] ]`
 
 Lists the contents of memory locations (default address is PC. Specify range by giving 2 arguments).
 
@@ -203,37 +218,45 @@ Example: list LABEL will list the contents of memory that is pointed to by LABEL
 
 Example: list x3000 x300A will list the contents of the 11 memory locations between x3000 and x300A.
 
-l[oa]d - usage: l[oa]d <filename> Loads an object file into the memory.
+#### load
+`l[oa]d - usage: l[oa]d <filename> Loads an object file into the memory.`
 
 Example: load breakout.obj
 
-n[ext] - usage: n[ext]
+#### next
+`n[ext] - usage: n[ext]`
 
 Executes the next instruction.
 
-p[rint] - usage: p[rint]
+#### print
+`p[rint] - usage: p[rint]`
 
 Prints out all registers, PC, MPR and PSR.
 
-quit - usage: quit
+#### quit
+`quit - usage: quit`
 
 Quit the simulator.
 
-reset - usage: reset
+#### reset
+`reset - usage: reset`
 
 Resets the machine and simulator.
 
-s[tep] - usage: s[tep]
+#### step
+`s[tep] - usage: s[tep]`
 
 Steps into the next instruction.
 
-script - usage: script <filename>
+#### script
+`script - usage: script <filename>`
 
 Specifies a file from which to read commands.
 
 Example: script myscript.txt
 
-set - usage: set [ PC | reg | PSR | MPR | mem_addr | label ] [ value | N | Z | P ]
+#### set
+`set - usage: set [ PC | reg | PSR | MPR | mem_addr | label ] [ value | N | Z | P ]`
 
 Sets the value of a register/PC/PSR/label/memory_location or set the condition codes individually.
 
@@ -247,11 +270,13 @@ Example: set LABEL x0A sets the value of the memory location pointed to by LABEL
 
 Example: set N sets the N condition code.
 
-stop - usage: stop
+#### stop
+`stop - usage: stop`
 
 Stops execution. You can enter this command after you have started execution with continue to stop execution.
 
-trace - usage: [on trace_file | off]
+#### trace
+`trace - usage: [on trace_file | off]`
 
 For each instruction executed, this command dumps a subset of processor state to a file, to create a trace that can be used to verify correctness of execution. The state consists of, in order, (1) PC, (2) current insn, (3) regfile write-enable, (4) regfile data in, (5) data memory write-enable, (6) data memory address, and (7) data memory data in. These values are written in hex to trace_file, one line for each instruction executed. Note that trace files can get very large very quickly! Sometimes a signal may be a don't-care value - if we're not writing to the regfile, the `regfile data in' value is undefined - but the write-enable values should allow don't-care signals to be determined in all cases.
 
