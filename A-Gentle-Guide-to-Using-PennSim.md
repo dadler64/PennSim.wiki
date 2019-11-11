@@ -1,4 +1,3 @@
-# A Gentle Guide to Using PennSim
 ### 0. Conventions
 Throughout this document, commands that you have to type, code you should know, or buttons you have to click will appear like so.
 
