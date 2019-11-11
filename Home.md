@@ -1,4 +1,4 @@
-### Welcome to the PennSim Wiki!
+Welcome to the PennSim Wiki!
 
 #### Pages:
 * [[PennSim Manual]]
