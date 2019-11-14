@@ -1,5 +1,7 @@
+Part of the data backups of the original [LC-3 appendices](https://highered.mheducation.com/sites/0072467509/student_view0/appendices_a__b__c__d____e.html).
+
 ## A.1 Overview
-Data backup from the original [Appendix A](). The Instruction Set Architecture (ISA) of LC-3 is defined as follows:
+The Instruction Set Architecture (ISA) of LC-3 is defined as follows:
 
 **Memory Address Space -** 16 bits, corresponding to 216 locations, each containing one word (16 bits). Addresses are numbered from 0 (i.e, `x0000`) to 65,535 (i.e., `xFFFF`). Addresses are used to identify memory locations and memory-mapped I/O device registers. Certain regions of memory are reserved for special uses, as described in Figure A.1.
 
