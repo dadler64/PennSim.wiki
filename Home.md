@@ -7,4 +7,5 @@ Welcome to the PennSim Wiki!
 
 #### Files:
 * [lc3os.asm]()
-* [Source Code from Book (McGraw Hill)](https://highered.mheducation.com/sites/0072467509/student_view0/source_code.html)
+* [Source Code from Book (McGraw Hill)](https://highered.mheducation.com/sites/0072467509/student_view0/source_code.html){:target="_blank"}
+
