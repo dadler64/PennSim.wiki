@@ -4,6 +4,7 @@ Welcome to the PennSim Wiki!
 * [[PennSim Manual]]
 * [[A Gentle Guide to Using PennSim]]
 * [[The LC-3 ISA]]
+* [[PennSim Commands]]
 
 #### Files:
 * [lc3os.asm]()
